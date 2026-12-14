@@ -1,0 +1,6 @@
+{
+  "name": "PARKLY",
+  "description": "Find a Spot. Park with Ease. Peer-to-peer smart parking marketplace connecting drivers with private parking spaces.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
