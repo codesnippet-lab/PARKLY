@@ -22,12 +22,65 @@ Use the **Sign In** modal's 1-click Demo Role buttons or sign in with email:
 - **Space Owner**: `owner@parkly.demo` / `ParklyDemo@2026`
 - **Marketplace Admin**: `admin@parkly.demo` / `ParklyDemo@2026`
 
+
 ## Local Setup & Development
-1. Copy `.env.example` to `.env` and populate PostgreSQL (`SQL_HOST`, `SQL_USER`, `SQL_PASSWORD`, `SQL_DB_NAME`, `SQL_ADMIN_USER`, `SQL_ADMIN_PASSWORD`), `VITE_GOOGLE_MAPS_API_KEY`, and `SESSION_SECRET`.
-2. Install dependencies: `npm install`
-3. Push schema: `npx drizzle-kit push --config=src/db/drizzle.config.ts --force`
-4. Start dev server on port 3000: `npm run dev`
-5. Build for production: `npm run build` and run `npm start`
+
+### Prerequisites
+- Node.js and npm installed.
+- Git installed.
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/codesnippet-lab/PARKLY.git
+   cd PARKLY
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open `http://localhost:3000` in your browser.
+
+### Database Configuration
+
+PARKLY supports two database modes:
+
+- **Embedded SQLite (default):** No PostgreSQL configuration is required. When `SQL_HOST` is not set, PARKLY uses its embedded SQLite database.
+- **PostgreSQL:** Set `SQL_HOST`, `SQL_USER`, `SQL_PASSWORD`, and `SQL_DB_NAME` to connect to an external PostgreSQL database.
+
+For PostgreSQL schema setup, also configure `SQL_ADMIN_USER` and `SQL_ADMIN_PASSWORD`, then run:
+
+```bash
+npx drizzle-kit push --config=src/db/drizzle.config.ts --force
+```
+
+### Optional Environment Variables
+
+- `VITE_GOOGLE_MAPS_API_KEY`: Enables Google Maps functionality.
+- `SESSION_SECRET`: Configures the server session signing secret. A temporary fallback is used when it is not provided.
+- `DATA_DIR`: Sets the directory used to persist the embedded SQLite database.
+- `PORT`: Configures the server port. Defaults to `3000`.
+
+### Production Build
+
+```bash
+npm run build
+npm start
+```
+
+To check TypeScript:
+
+```bash
+npm run lint
+```
 
 ## Testing Flows
 - **Driver Discovery**: Filter by city, covered bay, EV charging, 24/7 access, price, and distance across Map and List views.
